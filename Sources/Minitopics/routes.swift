@@ -2,13 +2,11 @@ import Fluent
 import Vapor
 
 func routes(_ app: Application) throws {
-    app.get { req async in
-        "It works!"
+    app.get("health") { _ in
+        return ["status": "ok", "service": "HieroStream"]
     }
 
-    app.get("hello") { req async -> String in
-        "Hello, world!"
-    }
-
-    try app.register(collection: TodoController())
+    let apiV1 = app.grouped("api", "v1")
+    try apiV1.register(collection: TopicController())
+    try apiV1.register(collection: QueryController())
 }

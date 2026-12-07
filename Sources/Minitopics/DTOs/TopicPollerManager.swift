@@ -63,20 +63,9 @@ actor TopicPollerManager {
                     break
                 }
 
-                var network: Networks
-
-                switch topic.network {
-                    case "mainnet":
-                    network = .mainnet
-                    case "previenet":
-                    network = .previewnet
-                    default:
-                    network = .testnet
-                }
-
                 let response = try await mirrorClient.fetchMessages(
                     topicId: topic.topicId,
-                    network: network,
+                    network: Networks.GetNetworkFromString(from: topic.network),
                     afterSequence: topic.lastIndexedSequence
                 )
 
