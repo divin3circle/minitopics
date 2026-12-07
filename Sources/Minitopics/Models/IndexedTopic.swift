@@ -32,7 +32,7 @@ final class IndexedTopic: Model, @unchecked Sendable {
     var errorMessage: String?
 
     @OptionalField(key: FieldKeys.lastSyncedAt)
-    var lastSequenceAt: Date?
+    var lastSyncedAt: Date?
 
     @Timestamp(key: FieldKeys.createdAt, on: .create)
     var createdAt: Date?
